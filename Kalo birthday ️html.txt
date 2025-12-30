@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Kalo ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+        body {
+            /* 100dvh ensures it fits exactly between the top bar and bottom nav on phones */
+            height: 100dvh; 
+            overflow: hidden;
+            background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb);
+            background-size: 300% 300%;
+            animation: bg 10s infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes bg {
+            0% { background-position: 0%; }
+            100% { background-position: 100%; }
+        }
+
+        .page {
+            display: none;
+            height: 100%;
+            width: 100%;
+            padding: 25px; /* More padding for mobile breathing room */
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fade 1.0s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2em; /* Slightly smaller for narrow screens */
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        p {
+            font-size: 1em;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 400px; /* Limits width on larger phones/tablets */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        strong {
+            color: #c62828; 
+            font-weight: 600;
+        }
+
+        /* Mobile-friendly Button */
+        button {
+            margin-top: 30px;
+            padding: 15px 40px; /* Larger tap area */
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #ff4f9a;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent; /* Removes blue highlight on tap */
+        }
+
+        button:active { transform: scale(0.95); }
+
+        img {
+            width: 80%; /* Fluid width */
+            max-width: 280px; /* Doesn't get too big */
+            height: auto;
+            aspect-ratio: 3/4; /* Keeps portrait ratio */
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); opacity: 0; }
+            to { transform: translateY(-110vh); opacity: 1; }
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #ff4f9a;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            margin-top: 0; /* Reset */
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+    
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="page active">
+        <h1>Hey Kalo… 💗</h1>
+        <p>
+            Before you go ahead,<br> 
+            I want you to know something…<br><br> 
+            Someone sitting <strong>590 km away</strong><br>
+            made this just for you.
+        </p>
+        <button onclick="nextPage(); playMusic()">Open Surprise 💝</button>
+    </div>
+
+    <div class="page">
+        <h1>Happy Birthday 🎂</h1>
+        <p>
+            Happy Birthday my Kalo 💖<br><br>
+            Today is special because <strong>you exist</strong>.<br>
+            My life is more colorful and meaningful because of you.
+        </p>
+        <button onclick="nextPage()">Next 💕</button>
+    </div>
+
+    <div class="page">
+        <h1>Our Time ⏳</h1>
+        <div id="counter" style="font-size:1.4em; font-weight:bold; margin: 20px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);"></div>
+        <p>
+            Every second counts.<br>
+            Every day is a blessing.
+        </p>
+        <button onclick="nextPage()">Read Letter 💌</button>
+    </div>
+
+    <div class="page">
+        <h1>My Letter 💌</h1>
+        <p>
+            Dear Kalo,<br><br>
+            It’s been <strong>1 year & 3 months</strong>,<br>
+            but it feels like forever.<br><br>
+            I love your nature, your care, and how you stay by my side.<br><br>
+            You are my safe place.<br>
+            – Bhondu ❤️
+        </p>
+        <button onclick="nextPage()">Our Calls 📞</button>
+    </div>
+
+    <div class="page">
+        <h1>Our Calls 📞</h1>
+        <p>
+            Your voice is my comfort.<br>
+            Your laugh is my happiness.<br><br>
+            Even in silence, being on call with you feels perfect.
+        </p>
+        <button onclick="nextPage()">See Her 💖</button>
+    </div>
+
+    <div class="page">
+        <h1>You 💖</h1>
+        <img src="her-photo.jpg" alt="Kalo">
+        <p>
+            The prettiest thing in my life starts with <strong>YOU</strong>.
+        </p>
+        <button onclick="nextPage()">Us 💑</button>
+    </div>
+
+    <div class="page">
+        <h1>Us 💑</h1>
+        <img src="our-photo.jpg" alt="Us">
+        <p>
+            One day, we won't need video calls.<br>
+            We will just have "us".
+        </p>
+        <button onclick="nextPage()">Distance 🌍</button>
+    </div>
+
+    <div class="page">
+        <h1>590 km 🌍</h1>
+        <p>
+            Distance is just a test.<br>
+            It cannot break what we have.<br><br>
+            It only proves how strong we are.
+        </p>
+        <button onclick="nextPage()">Promise 🤞</button>
+    </div>
+
+    <div class="page">
+        <h1>My Promise 🤍</h1>
+        <p>
+            I choose you today.<br>
+            I choose you tomorrow.<br>
+            I choose you forever.<br><br>
+            No matter what.
+        </p>
+        <button onclick="nextPage()">For You 💗</button>
+    </div>
+
+    <div class="page">
+        <h1>Forever 💞</h1>
+        <p>
+            Happy Birthday, Kalo 🌸<br><br>
+            I love you…<br>
+            Today, tomorrow, and always.<br><br>
+            💖
+        </p>
+    </div>
+
+    <script>
+        // Pages
+        let pages = document.querySelectorAll('.page');
+        let current = 0;
+
+        function nextPage() {
+            if(current < pages.length - 1) {
+                pages[current].classList.remove('active');
+                current++;
+                pages[current].classList.add('active');
+            }
+        }
+
+        // Music
+        let music = document.getElementById("music");
+        function playMusic() {
+            music.play().catch(e => console.log("Audio waiting for interaction"));
+        }
+        function toggleMusic() {
+            music.paused ? music.play() : music.pause();
+        }
+
+        // Timer (Set Your Date Here)
+        const startDate = new Date("2023-09-30"); 
+
+        setInterval(() => {
+            let now = new Date();
+            let diff = now - startDate;
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("counter").innerHTML = days + " Days";
+        }, 1000);
+
+        // Hearts
+        setInterval(() => {
+            let h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = Math.random() * 20 + 10 + "px";
+            h.style.animationDuration = Math.random() * 2 + 3 + "s";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }, 400);
+    </script>
+
+</body>
+</html>
